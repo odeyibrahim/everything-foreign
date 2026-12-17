@@ -1,0 +1,35 @@
+/* PrinceWays site editor (from Muyi10, adapted) — owner-only layer.
+   Loaded on every page but invisible until unlocked. Public visitors
+   never see the button's effects; editing happens only after the
+   owner password is entered. */
+/* discreet footer text link (owner entry point) — no floating button */
+#pw-edit-link{color:inherit;opacity:.65;text-decoration:none}
+#pw-edit-link:hover{opacity:1;text-decoration:underline}
+#pw-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:3001;background:#141a26;color:#e8ecf4;border-radius:16px;padding:.6rem .7rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:center;max-width:min(94vw,860px);box-shadow:0 18px 44px rgba(10,15,26,.45);font:500 .82rem Inter,system-ui,sans-serif}
+#pw-bar[hidden]{display:none}
+#pw-bar button{background:#232e42;color:#e8ecf4;border:1px solid #3a475f;border-radius:999px;padding:.42rem .8rem;font:600 .8rem Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#pw-bar button:hover{background:#2f63d1;border-color:#2f63d1}
+#pw-bar button.on{background:#ff7a1a;border-color:#ff7a1a;color:#fff}
+#pw-bar button.danger:hover{background:#b3261e;border-color:#b3261e}
+#pw-msg{flex-basis:100%;text-align:center;color:#9fb4d8;font-size:.78rem;min-height:1.1em;padding:0 .4rem}
+#pw-dlg{position:fixed;inset:0;z-index:3002;background:rgba(10,15,26,.55);display:none;align-items:center;justify-content:center;padding:1rem}
+#pw-dlg.on{display:flex}
+#pw-dlg .pw-box{background:#fff;color:#251E1A;border-radius:18px;padding:1.6rem;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(10,15,26,.4)}
+#pw-dlg .pw-t{font:600 1.15rem "DM Sans",Inter,sans-serif;margin-bottom:.4rem}
+#pw-dlg .pw-h{color:#6B5E50;font-size:.92rem;margin-bottom:1rem}
+#pw-dlg label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.8rem}
+#pw-dlg input{width:100%;padding:.65rem .8rem;border:1.5px solid #d8cfc0;border-radius:10px;font:inherit;margin-top:.3rem}
+#pw-dlg .pw-err{color:#b3261e;font-weight:600;font-size:.88rem;min-height:1.2em;margin-bottom:.6rem}
+#pw-dlg .pw-row{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.4rem}
+#pw-dlg .pw-go{background:#2f63d1;color:#fff;border:0;border-radius:999px;padding:.6rem 1.3rem;font-weight:700;cursor:pointer}
+#pw-dlg .pw-cancel{background:none;border:1.5px solid #cfc4b4;border-radius:999px;padding:.6rem 1.1rem;font-weight:600;cursor:pointer}
+#pw-file{display:none}
+/* edit mode: everything becomes visible and editable-looking */
+html.pwed [data-rv],html.pwed [data-hero],html.pwed [data-wipe]{opacity:1!important;transform:none!important;clip-path:none!important}
+html.pwed .site-header{transform:none!important}
+html.pwed [data-pwed]{outline:1.5px dashed rgba(47,99,209,.55);outline-offset:3px;cursor:text}
+html.pwed [data-pwed]:hover{outline-color:#2f63d1}
+html.pwed [data-pwed]:focus{outline:2px solid #ff7a1a;outline-offset:3px}
+html.pwed .pw-sel{outline:2px solid #ff7a1a!important;outline-offset:3px}
+html.pwed [data-pwimg]{cursor:pointer;outline:1.5px dashed rgba(47,99,209,.55);outline-offset:2px}
+html.pwed [data-pwimg]:hover{outline-color:#ff7a1a}
